@@ -80,7 +80,7 @@ const Header = () => {
       })}>
         <div className="flex flex-col justify-center items-start gap-4 font-bold w-full h-full">
           {HEADER_LINKS.map((link) => (
-            <a className="flex items-center justify-between w-full bg-brand-foreground/5 p-2 outline outline-1 outline-brand-foreground/10 px-4 rounded-md" key={link.label} href={link.href}>
+            <a onClick={() => setIsSidebarOpen(false)} className="flex items-center justify-between w-full bg-brand-foreground/5 p-2 outline outline-1 outline-brand-foreground/10 px-4 rounded-md" key={link.label} href={link.href}>
               {link.label}
               <FontAwesomeIcon icon={faAngleRight} size="sm" className="text-brand-foreground/50" />
             </a>

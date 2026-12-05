@@ -9,7 +9,8 @@
     "build": "vike build",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vike preview",
-    "deploy": "npx gh-pages -d dist/client"
+    "deploy": "npx gh-pages -d dist/client",
+    "build:deploy": "npm run build && npm run deploy"
   },
   "dependencies": {
     "@fontsource-variable/kumbh-sans": "^5.0.20",

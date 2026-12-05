@@ -1,6 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { getAllTagSlugs, getSitemapPosts } from '../src/lib/posts.js';
+import {
+  getAllTagSlugs,
+  getPostsFeedJson,
+  getSitemapPosts,
+} from '../src/lib/posts.js';
 
 const SITE_ORIGIN = (
   process.env.VITE_SITE_ORIGIN || 'https://tamawebgame.github.io'
@@ -60,6 +64,16 @@ if (!fs.existsSync(OUT_DIR)) {
 fs.writeFileSync(path.join(OUT_DIR, 'sitemap.xml'), sitemap, 'utf8');
 fs.writeFileSync(path.join(OUT_DIR, 'robots.txt'), robots, 'utf8');
 
+const postsFeed = getPostsFeedJson({
+  siteOrigin: SITE_ORIGIN,
+  blogBase: BLOG_BASE,
+});
+fs.writeFileSync(
+  path.join(OUT_DIR, 'posts.json'),
+  `${JSON.stringify(postsFeed, null, 2)}\n`,
+  'utf8',
+);
+
 console.log(
-  `Wrote sitemap.xml (${urls.length} URLs) and robots.txt to dist/client`,
+  `Wrote sitemap.xml (${urls.length} URLs), robots.txt, and posts.json (${postsFeed.length} posts) to dist/client`,
 );

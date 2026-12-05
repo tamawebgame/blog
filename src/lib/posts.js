@@ -98,6 +98,31 @@ export function getAllPostsMeta() {
   return posts.map(toListMeta);
 }
 
+function resolveCoverImage(coverImage) {
+  if (!coverImage || coverImage === 'undefined') return 'lg.png';
+  return coverImage;
+}
+
+/**
+ * Feed JSON for https://tamawebgame.github.io/blog/posts.json
+ * @param {{ siteOrigin?: string, blogBase?: string }} [options]
+ */
+export function getPostsFeedJson(options = {}) {
+  const siteOrigin = (options.siteOrigin || 'https://tamawebgame.github.io').replace(
+    /\/$/,
+    '',
+  );
+  const blogBase = options.blogBase || '/blog/';
+  const baseUrl = `${siteOrigin}${blogBase.replace(/\/?$/, '/')}`;
+
+  return getAllPostsMeta().map((post) => ({
+    image: `${baseUrl}post-images/${resolveCoverImage(post.coverImage)}`,
+    title: post.title,
+    subTitle: post.sub,
+    url: `${baseUrl}${post.slug.replace(/^\/+/, '')}`,
+  }));
+}
+
 export function getAllTags() {
   const tags = new Set();
   for (const filePath of listPostFiles()) {

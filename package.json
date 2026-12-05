@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vike dev",
     "dev0": "vike dev --host 0.0.0.0",
-    "build": "vike build",
+    "build": "vike build && node scripts/generate-sitemap.js",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vike preview",
     "deploy": "npx gh-pages -d dist/client",

@@ -92,6 +92,18 @@ export function getAllPostsMeta() {
   );
 }
 
+/** @returns {{ slug: string, lastmod: string | undefined }[]} */
+export function getSitemapPosts() {
+  const posts = listPostFiles().map(parsePostFile);
+  return posts.map(({ slug, publishTime }) => ({
+    slug,
+    lastmod:
+      publishTime > 0
+        ? new Date(publishTime).toISOString().slice(0, 10)
+        : undefined,
+  }));
+}
+
 /** @param {string | undefined} slug */
 export function getPostBySlug(slug) {
   if (!slug) return null;

@@ -15,9 +15,9 @@ const HEADER_LINKS = [
     label: "Home",
     href: "/",
   },
-  {
-    label: "News",
-  },
+  // {
+  //   label: "News",
+  // },
 ];
 
 const Header = () => {
@@ -50,13 +50,13 @@ const Header = () => {
               </a>
             ))}
             <div className="ml-auto flex items-center gap-2">
-              <button
+              {false && <button
                 type="button"
                 aria-label="Search"
                 className="flex items-center justify-center size-10 rounded-full border border-brand-foreground/20 text-brand-foreground hover:bg-brand-muted/60 transition-colors"
               >
                 <FontAwesomeIcon icon={faMagnifyingGlass} size="sm" />
-              </button>
+              </button>}
               <a
                 className="flex items-center gap-1.5 h-10 px-4 rounded-full bg-accent text-accent-foreground no-underline hover:bg-accent/90 transition-colors"
                 href="https://tamawebgame.github.io/"

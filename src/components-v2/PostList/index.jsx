@@ -7,14 +7,14 @@ export default function PostList({ posts }) {
         <li key={post.slug}>
           <a
             href={assetUrl(post.slug)}
-            className="flex gap-5 sm:gap-6 py-5 sm:py-6 rounded-lg no-underline text-inherit hover:bg-brand-foreground/5 transition-all"
+            className="flex gap-5 sm:gap-6 py-5 sm:py-6 rounded-lg no-underline text-inherit hover:bg-brand-foreground/5 transition-all max-sm:flex-col"
           >
             <img
               src={assetUrl(
                 `post-images/${post.coverImage === 'undefined' || !post.coverImage ? 'lg.png' : post.coverImage}`,
               )}
               alt=""
-              className="w-36 sm:w-44 shrink-0 aspect-video rounded-md object-cover"
+              className="w-36 sm:w-44 shrink-0 aspect-video rounded-md object-cover max-sm:w-full"
               style={{ imageRendering: 'pixelated' }}
             />
 
@@ -24,7 +24,7 @@ export default function PostList({ posts }) {
               </h2>
 
               {post.tags && (
-                <div className="flex gap-2">
+                <div className="flex gap-2 flex-wrap gap-y-1">
                   {index === 0 && <span className="text-[10px] font-bold uppercase tracking-wide px-6 py-1 rounded-md border bg-red-500 border-red-600 text-white w-fit">New!</span>}
                   {post.tags.map((tag) => (
                     <span key={tag} className="text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-md border border-accent/40 bg-accent/10 text-accent">

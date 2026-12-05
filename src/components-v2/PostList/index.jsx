@@ -3,7 +3,7 @@ import { assetUrl } from '../../lib/assetUrl.js';
 export default function PostList({ posts }) {
   return (
     <ul className="flex flex-col list-none p-0 m-0 _divide-y divide-brand-border/50">
-      {posts.map((post) => (
+      {posts.map((post, index) => (
         <li key={post.slug}>
           <a
             href={assetUrl(post.slug)}
@@ -25,6 +25,7 @@ export default function PostList({ posts }) {
 
               {post.tags && (
                 <div className="flex gap-2">
+                  {index === 0 && <span className="text-[10px] font-bold uppercase tracking-wide px-6 py-1 rounded-md border bg-red-500 border-red-600 text-white w-fit">New!</span>}
                   {post.tags.map((tag) => (
                     <span key={tag} className="text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-md border border-accent/40 bg-accent/10 text-accent">
                       {tag}

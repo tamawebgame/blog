@@ -3,6 +3,7 @@ import { useData } from 'vike-react/useData';
 import { assetUrl } from '../../src/lib/assetUrl.js';
 import { remarkGroupImages } from '../../src/lib/remarkGroupImages.js';
 import SharePageButton from '../../src/components-v2/SharePageButton/index.jsx';
+import { markdownComponents } from '../../src/lib/markdownComponents.jsx';
 
 export default function Page() {
   const { post } = useData();
@@ -40,7 +41,7 @@ export default function Page() {
             </div>
             <SharePageButton
               title={post.title}
-              text={post.description}
+              text={post.preview}
               className="flex items-center justify-center size-10 rounded-full ml-auto border border-brand-foreground/20 text-brand-foreground hover:bg-brand-muted/60 transition-colors"
             />
           </div>
@@ -54,9 +55,12 @@ export default function Page() {
         )}
 
         <div className="prose prose-brand max-w-none mt-8 article">
-          <Markdown remarkPlugins={[remarkGroupImages]}>
-            {post.content}
-          </Markdown>
+        <Markdown
+          remarkPlugins={[remarkGroupImages]}
+          components={markdownComponents}
+        >
+          {post.content}
+        </Markdown>
         </div>
       </article>
     </div>

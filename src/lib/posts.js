@@ -13,7 +13,7 @@ function normalizeTags(value) {
   return tags.length ? tags : ['Game Updates'];
 }
 
-function markdownToPreview(markdown, maxLength = 220) {
+export function markdownToPreview(markdown, maxLength = 220) {
   if (!markdown) return '';
   const text = markdown
     .replace(/```[\s\S]*?```/g, ' ')
@@ -46,18 +46,26 @@ function parsePostFile(filePath) {
   const authorId = data.author ?? 'samandev';
   const author = getAuthorById(authorId);
   const tags = normalizeTags(data.tags);
+  const trimmedContent = content.trim();
+  const description =
+    data.description &&
+    data.description !== 'undefined' &&
+    data.description !== '!undefined'
+      ? data.description
+      : undefined;
 
   return {
     title: data.title,
     sub,
     slug,
     coverImage: data.coverImage,
-    description: data.description,
+    description,
+    preview: description || markdownToPreview(trimmedContent),
     tags,
     authorId,
     author,
     publishTime: parsePublishDate(sub),
-    content: content.trim(),
+    content: trimmedContent,
   };
 }
 

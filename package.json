@@ -8,7 +8,8 @@
     "dev0": "vike dev --host 0.0.0.0",
     "build": "vike build",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vike preview"
+    "preview": "vike preview",
+    "deploy": "npx gh-pages -d dist/client"
   },
   "dependencies": {
     "@fontsource-variable/kumbh-sans": "^5.0.20",

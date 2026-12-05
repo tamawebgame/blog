@@ -13,11 +13,12 @@ import classNames from "classnames";
 const HEADER_LINKS = [
   {
     label: "Home",
-    href: "/",
+    href: assetUrl(""),
   },
-  // {
-  //   label: "News",
-  // },
+  {
+    label: "Game Updates",
+    href: assetUrl("tags/game-updates"),
+  },
 ];
 
 const Header = () => {
@@ -45,7 +46,7 @@ const Header = () => {
           </a>
           <div className="flex items-center gap-6 font-bold w-full max-sm:hidden">
             {HEADER_LINKS.map((link) => (
-              <a key={link.label} href={link.href}>
+              <a className="hover:underline" key={link.label} href={link.href}>
                 {link.label}
               </a>
             ))}

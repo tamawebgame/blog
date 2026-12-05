@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { getSitemapPosts } from '../src/lib/posts.js';
+import { getAllTagSlugs, getSitemapPosts } from '../src/lib/posts.js';
 
 const SITE_ORIGIN = (
   process.env.VITE_SITE_ORIGIN || 'https://tamawebgame.github.io'
@@ -27,11 +27,16 @@ function urlEntry(loc, lastmod) {
 }
 
 const posts = getSitemapPosts();
+const tagSlugs = getAllTagSlugs();
 const indexLastmod =
   posts.map((p) => p.lastmod).filter(Boolean).sort().at(-1) ?? undefined;
 
 const urls = [
   urlEntry(blogUrl(''), indexLastmod),
+  urlEntry(blogUrl('latest'), indexLastmod),
+  ...tagSlugs.map((tagSlug) =>
+    urlEntry(blogUrl(`tags/${tagSlug}`), indexLastmod),
+  ),
   ...posts.map((p) => urlEntry(blogUrl(p.slug), p.lastmod)),
 ];
 
@@ -56,5 +61,5 @@ fs.writeFileSync(path.join(OUT_DIR, 'sitemap.xml'), sitemap, 'utf8');
 fs.writeFileSync(path.join(OUT_DIR, 'robots.txt'), robots, 'utf8');
 
 console.log(
-  `Wrote sitemap.xml (${posts.length + 1} URLs) and robots.txt to dist/client`,
+  `Wrote sitemap.xml (${urls.length} URLs) and robots.txt to dist/client`,
 );

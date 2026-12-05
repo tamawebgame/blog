@@ -19,7 +19,10 @@ export function absoluteAssetUrl(relativePath) {
 
 /** Canonical share URL for the current page. */
 export function canonicalUrl(pageContext) {
-  const slug = pageContext.routeParams?.slug;
+  const { slug, tag } = pageContext.routeParams ?? {};
+  if (tag) return absoluteAssetUrl(`tags/${tag}`);
   if (slug) return absoluteAssetUrl(slug);
+  const pageId = pageContext.pageId ?? '';
+  if (pageId.includes('/latest')) return absoluteAssetUrl('latest');
   return absoluteAssetUrl('');
 }

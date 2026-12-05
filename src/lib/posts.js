@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { getAuthorById } from './authors.js';
+import { tagFromSlug, tagToSlug } from './tags.js';
 
 const postsDir = path.join(process.cwd(), 'src', 'posts');
 
@@ -77,19 +78,52 @@ function listPostFiles() {
     .map((f) => path.join(postsDir, f));
 }
 
+function toListMeta(post) {
+  const { title, sub, slug, coverImage, description, author, content, tags } =
+    post;
+  return {
+    title,
+    sub,
+    slug,
+    coverImage,
+    tags,
+    preview: description || markdownToPreview(content),
+    author: author ? { name: author.name } : null,
+  };
+}
+
 export function getAllPostsMeta() {
   const posts = listPostFiles().map(parsePostFile);
   posts.sort((a, b) => b.publishTime - a.publishTime);
-  return posts.map(
-    ({ title, sub, slug, coverImage, description, author, content }) => ({
-      title,
-      sub,
-      slug,
-      coverImage,
-      preview: description || markdownToPreview(content),
-      author: author ? { name: author.name } : null,
-    }),
-  );
+  return posts.map(toListMeta);
+}
+
+export function getAllTags() {
+  const tags = new Set();
+  for (const filePath of listPostFiles()) {
+    for (const tag of parsePostFile(filePath).tags) {
+      tags.add(tag);
+    }
+  }
+  return [...tags].sort((a, b) => a.localeCompare(b));
+}
+
+export function getAllTagSlugs() {
+  return getAllTags().map(tagToSlug);
+}
+
+/** @param {string | undefined} tagSlug */
+export function getPostsMetaByTagSlug(tagSlug) {
+  if (!tagSlug) return null;
+  const knownTags = getAllTags();
+  const tag = tagFromSlug(tagSlug, knownTags);
+  if (!tag) return null;
+
+  const posts = listPostFiles()
+    .map(parsePostFile)
+    .filter((post) => post.tags.includes(tag));
+  posts.sort((a, b) => b.publishTime - a.publishTime);
+  return { tag, tagSlug: tagToSlug(tag), posts: posts.map(toListMeta) };
 }
 
 /** @returns {{ slug: string, lastmod: string | undefined }[]} */
